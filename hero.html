@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hero Lab — Super Santa: Orbit Protocol</title>
+    <meta name="description" content="Choose and awaken Super Santa’s five futuristic superhero abilities inside the orbital Hero Lab." />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/pages.css" />
+  </head>
+  <body>
+    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+    <div class="lab-backdrop" style="background-image: url('./src/assets/images/hero_lab_armory_1798597654321.jpg');" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <header id="site-header"></header>
+
+      <main class="container lab-main">
+        <div class="page-header-block animate-in">
+          <div>
+            <p class="kicker">Orbital Armory · Suit Configuration</p>
+            <h1 class="display-title" style="font-size: clamp(2.1rem, 4vw, 3.4rem);">Every Hero Has a Beginning.</h1>
+            <p class="lead-text" style="margin-top: 10px;">
+              Super Santa needs his powers. Click any card to flip and inspect it, then select the abilities you want to carry across the galaxy.
+            </p>
+          </div>
+          <div class="meta-line">
+            <span id="lab-pilot-label">Co-Pilot: Unassigned</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="lab-selection-count" class="tabular">2 / 5 Active</span>
+          </div>
+        </div>
+
+        <section class="lab-stage" aria-label="Super Santa ability configuration">
+          <div class="power-column" id="ability-col-left"></div>
+
+          <div class="lab-center">
+            <div class="santa-core-ring" id="santa-core-ring">
+              <img
+                src="./src/assets/images/super_santa_hero_1798597652226.jpg"
+                alt="Super Santa armored superhero suit ready for power activation"
+                referrerpolicy="no-referrer"
+              />
+              <svg class="santa-aura-svg" viewBox="0 0 300 400" fill="none" aria-hidden="true">
+                <circle id="aura-ring" cx="150" cy="186" r="66" stroke="#39E7FF" stroke-width="1.5" stroke-dasharray="10 8" stroke-opacity="0.7" />
+                <circle cx="150" cy="186" r="96" stroke="#FFD879" stroke-width="1" stroke-dasharray="4 10" stroke-opacity="0.45" />
+              </svg>
+            </div>
+            <div class="meta-line" style="justify-content: center;">
+              <span id="suit-status-text">Suit Core Charged</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="tabular" id="suit-power-pct" style="color: var(--gold);">40% Output</span>
+            </div>
+          </div>
+
+          <div class="power-column" id="ability-col-right"></div>
+        </section>
+
+        <section class="ability-row-bottom" id="ability-row-bottom" aria-label="Additional abilities"></section>
+
+        <section class="glass-panel accent-cyan lab-activation-bar">
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 240px;">
+            <strong style="font-family: var(--font-display); font-size: 1.1rem;">Energy Core Output</strong>
+            <span style="font-size: 0.86rem; color: var(--text-secondary);" id="activation-summary">
+              Equipped powers sync automatically with Sleigh Run and the Final Battle.
+            </span>
+          </div>
+          <div class="power-meter-track" aria-hidden="true">
+            <div class="power-meter-fill" id="power-meter-fill"></div>
+          </div>
+          <button type="button" class="btn btn-gold" id="activate-santa-btn">Activate Super Santa</button>
+        </section>
+      </main>
+
+      <footer id="site-footer"></footer>
+    </div>
+
+    <script type="module" src="./js/hero.js"></script>
+  </body>
+</html>

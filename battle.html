@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Final Battle — Super Santa: Orbit Protocol</title>
+    <meta name="description" content="Confront the Void Grinch in an interactive final battle powered by your Hero Lab abilities and recovered Joy Cores." />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/pages.css" />
+  </head>
+  <body>
+    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+      <header id="site-header"></header>
+
+      <main class="container battle-main">
+        <div class="page-header-block animate-in">
+          <div>
+            <p class="kicker kicker-red">Orbital Citadel · Final Showdown</p>
+            <h1 class="display-title" style="font-size: clamp(2.1rem, 4vw, 3.3rem);">Final Battle: Void Grinch</h1>
+            <p class="lead-text" style="margin-top: 8px;">
+              Every recovered Joy Core amplifies Santa’s attack power and charges the Galaxy Convergence ultimate.
+            </p>
+          </div>
+          <div class="meta-line">
+            <span id="battle-core-boost" class="tabular" style="color: var(--gold);">0 / 5 Joy Cores Linked</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="battle-phase-label" style="color: var(--cyan);">Phase 1: Rift Guard</span>
+          </div>
+        </div>
+
+        <section class="battle-arena" aria-label="Super Santa versus Void Grinch battle arena">
+          <canvas id="battle-fx-canvas" aria-hidden="true"></canvas>
+
+          <div class="arena-fighters">
+            <!-- Super Santa -->
+            <div class="fighter-card">
+              <div class="fighter-portrait santa" id="santa-portrait">
+                <img
+                  src="./src/assets/images/super_santa_hero_1798597652226.jpg"
+                  alt="Super Santa ready for combat in crimson and gold battle armor"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="fighter-meta">
+                <h2>Super Santa</h2>
+                <span class="tabular" style="font-family: var(--font-mono); color: var(--emerald);" id="santa-hp-text">140 / 140 HP</span>
+              </div>
+              <div class="hp-track" aria-label="Super Santa health">
+                <div class="hp-fill santa" id="santa-hp-bar" style="width: 100%;"></div>
+              </div>
+              <div class="meta-line" style="justify-content: space-between;">
+                <span>Core Charge</span>
+                <span class="tabular" id="energy-text" style="color: var(--gold);">40%</span>
+              </div>
+              <div class="hp-track" aria-label="Ultimate energy charge" style="height: 9px;">
+                <div class="hp-fill energy-fill" id="energy-bar" style="width: 40%;"></div>
+              </div>
+              <div class="meta-line" id="santa-status-line" style="min-height: 1.2em;">
+                <span style="color: var(--cyan);">Shield: Standby</span>
+              </div>
+            </div>
+
+            <!-- Center VS & Live Log -->
+            <div class="arena-center">
+              <div class="vs-mark">VS</div>
+              <div class="meta-line" style="justify-content: center;">
+                <span class="tabular" id="turn-counter">Turn 1</span>
+              </div>
+              <div class="battle-log" id="battle-log" aria-live="polite">
+                The Void Grinch blocks the orbital starlight. Choose an ability below to strike!
+              </div>
+              <button type="button" class="btn btn-ghost" id="battle-restart-btn" style="min-height: 40px; padding: 8px 16px;">Reset Battle</button>
+            </div>
+
+            <!-- Void Grinch -->
+            <div class="fighter-card">
+              <div class="fighter-portrait grinch" id="grinch-portrait">
+                <img
+                  src="./src/assets/images/void_grinch_boss_1798597653378.jpg"
+                  alt="The Void Grinch armored shadow warlord"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="fighter-meta">
+                <h2>Void Grinch</h2>
+                <span class="tabular" style="font-family: var(--font-mono); color: #FF8AA4;" id="grinch-hp-text">280 / 280 HP</span>
+              </div>
+              <div class="hp-track" aria-label="Void Grinch health">
+                <div class="hp-fill grinch" id="grinch-hp-bar" style="width: 100%;"></div>
+              </div>
+              <div class="meta-line" style="justify-content: space-between;">
+                <span>Boss Intent</span>
+                <span id="grinch-intent" style="color: #D49EFF;">Shadow Barrage</span>
+              </div>
+              <div class="meta-line" id="grinch-status-line" style="min-height: 1.2em;">
+                <span>Armor: Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="battle-commands" id="battle-commands" role="group" aria-label="Battle ability commands">
+            <button type="button" class="cmd-btn" data-action="starflare">
+              <strong>Starflare Blast</strong>
+              <span>High cosmic beam damage · +18% Charge</span>
+            </button>
+            <button type="button" class="cmd-btn" data-action="shield">
+              <strong>Quantum Shield</strong>
+              <span>Blocks 65% next hit · +22% Charge</span>
+            </button>
+            <button type="button" class="cmd-btn" data-action="sleigh">
+              <strong>Hyper Sleigh Strike</strong>
+              <span>Fast kinetic hit · High crit chance</span>
+            </button>
+            <button type="button" class="cmd-btn" data-action="frost">
+              <strong>Frost Nova</strong>
+              <span>Freezes Void Grinch for 1 turn</span>
+            </button>
+            <button type="button" class="cmd-btn" data-action="joy">
+              <strong>Joy Pulse</strong>
+              <span>Restores HP · +25% Charge</span>
+            </button>
+            <button type="button" class="cmd-btn ultimate" data-action="ultimate" id="cmd-ultimate" disabled>
+              <strong>Galaxy Convergence</strong>
+              <span>Requires 100% Core Charge · Massive finisher</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- End-of-Battle Banner -->
+        <section class="glass-panel accent-gold" id="battle-outcome" hidden style="padding: 30px; text-align: center;">
+          <p class="kicker kicker-gold" id="outcome-kicker">Victory Confirmed</p>
+          <h2 class="section-title" id="outcome-title">Christmas Restored Across the Galaxy</h2>
+          <p class="lead-text" id="outcome-desc" style="margin: 12px auto 22px;"></p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+            <a href="./heroes.html" class="btn btn-gold">Enter Hall of Heroes</a>
+            <button type="button" class="btn btn-ghost" id="outcome-rematch-btn">Play Rematch</button>
+          </div>
+        </section>
+      </main>
+
+      <footer id="site-footer"></footer>
+    </div>
+
+    <script type="module" src="./js/battle.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Super Santa: Orbit Protocol",
+  "description": "A futuristic Christmas superhero experience across five worlds featuring an interactive Hero Lab, Galaxy Map missions, Sleigh Run Canvas arcade game, Final Battle against the Void Grinch, and Hall of Heroes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

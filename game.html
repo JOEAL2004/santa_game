@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleigh Run — Super Santa: Orbit Protocol</title>
+    <meta name="description" content="Pilot Super Santa’s cybernetic sleigh across deep space, deliver gifts, dodge void mines, and unleash Hero Lab powers." />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/pages.css" />
+  </head>
+  <body>
+    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+      <header id="site-header"></header>
+
+      <main class="container game-main">
+        <section class="game-banner animate-in">
+          <img
+            src="./src/assets/images/cyber_sleigh_banner_1798597653096.jpg"
+            alt="Cybernetic red and gold flying sleigh streaking past a ringed planet"
+            referrerpolicy="no-referrer"
+          />
+          <div class="game-banner-content">
+            <p class="kicker kicker-gold" style="margin-bottom: 6px;">HTML5 Canvas Arcade · Cosmic Delivery</p>
+            <h1 class="display-title" style="font-size: clamp(1.9rem, 3.6vw, 2.9rem);">Sleigh Run</h1>
+          </div>
+        </section>
+
+        <section class="game-hud-bar" aria-label="Game meters">
+          <div class="hud-cell">
+            <span class="hud-label">Score</span>
+            <span class="hud-val" id="hud-score">0</span>
+          </div>
+          <div class="hud-cell">
+            <span class="hud-label">Best</span>
+            <span class="hud-val" id="hud-best" style="color: var(--gold);">0</span>
+          </div>
+          <div class="hud-cell">
+            <span class="hud-label">Gifts</span>
+            <span class="hud-val" id="hud-gifts" style="color: var(--emerald);">0</span>
+          </div>
+          <div class="hud-cell">
+            <span class="hud-label">Hull / Shield</span>
+            <span class="hud-val" id="hud-hull" style="color: var(--cyan);">3 / 1</span>
+          </div>
+          <div class="hud-cell">
+            <span class="hud-label">Wave · Nova</span>
+            <span class="hud-val" id="hud-wave">1 · 0%</span>
+          </div>
+        </section>
+
+        <section class="game-stage-wrap" aria-label="Sleigh Run playable canvas">
+          <canvas id="sleigh-canvas" width="1280" height="720"></canvas>
+
+          <!-- Title Overlay -->
+          <div class="game-overlay" id="overlay-title">
+            <p class="kicker">Orbital Delivery Run</p>
+            <h2 class="section-title">Pilot the Cyber Sleigh</h2>
+            <p class="lead-text" style="margin: 0; max-width: 52ch;">
+              Collect golden Christmas Gifts and Starlight orbs, dodge asteroids and void mines, and use your Hero Lab abilities to break through enemy waves.
+            </p>
+            <div class="meta-line" id="active-perks-line" style="justify-content: center;"></div>
+            <button type="button" class="btn btn-primary" id="start-game-btn">Start Game</button>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div class="game-overlay hidden" id="overlay-pause">
+            <p class="kicker kicker-gold">Paused</p>
+            <h2 class="section-title">Flight Hold</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+              <button type="button" class="btn btn-cyan" id="resume-game-btn">Resume Flight</button>
+              <button type="button" class="btn btn-ghost" id="restart-from-pause-btn">Restart</button>
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div class="game-overlay hidden" id="overlay-gameover">
+            <p class="kicker kicker-red">Run Complete</p>
+            <h2 class="section-title" id="gameover-heading">Mission Summary</h2>
+            <p class="lead-text" id="gameover-stats" style="margin: 0;"></p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+              <button type="button" class="btn btn-primary" id="play-again-btn">Play Again</button>
+              <a href="./battle.html" class="btn btn-gold">Enter Final Battle</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-panel game-controls-strip">
+          <div class="control-hint">
+            Steer: <kbd>WASD</kbd> / <kbd>Arrows</kbd> or drag · Fire: <kbd>Space</kbd> · Frost Nova: <kbd>E</kbd> · Pause: <kbd>P</kbd>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-ghost" id="btn-nova" style="min-height: 40px; padding: 8px 16px;">Trigger Frost Nova</button>
+            <button type="button" class="btn btn-ghost" id="btn-pause" style="min-height: 40px; padding: 8px 16px;">Pause</button>
+            <a href="./battle.html" class="btn btn-cyan" style="min-height: 40px; padding: 8px 16px;">Final Battle →</a>
+          </div>
+        </section>
+      </main>
+
+      <footer id="site-footer"></footer>
+    </div>
+
+    <script type="module" src="./js/game.js"></script>
+  </body>
+</html>

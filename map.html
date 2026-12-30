@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galaxy Map — Super Santa: Orbit Protocol</title>
+    <meta name="description" content="Explore five futuristic worlds—Frostara, Nebulon, Solaris, Mechanica, and Evergreen—and recover the five stolen Joy Cores." />
+    <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/pages.css" />
+  </head>
+  <body>
+    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+      <header id="site-header"></header>
+
+      <main class="container map-main">
+        <div class="page-header-block animate-in">
+          <div>
+            <p class="kicker">Orbital Navigation · Sector 3026</p>
+            <h1 class="display-title" style="font-size: clamp(2.1rem, 4vw, 3.4rem);">Five Worlds. Five Cores. One Mission.</h1>
+            <p class="lead-text" style="margin-top: 10px;">
+              Select any planet on the star chart to inspect its mission briefing and answer three challenges to restore its Joy Core.
+            </p>
+          </div>
+          <div class="meta-line">
+            <span id="map-core-count" class="tabular" style="color: var(--gold); font-weight: 700;">0 / 5 Joy Cores Restored</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <a href="./game.html" style="color: var(--cyan); font-weight: 600;">Fly Sleigh Run →</a>
+          </div>
+        </div>
+
+        <section class="galaxy-grid" aria-label="Interactive galaxy star chart">
+          <div class="galaxy-canvas-wrap">
+            <svg id="galaxy-svg" class="galaxy-svg" viewBox="0 0 1000 500" role="img" aria-label="Map of five planets: Frostara, Nebulon, Solaris, Mechanica, and Evergreen">
+              <defs>
+                <filter id="planetGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="8" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <linearGradient id="orbitPathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6CE8FF" stop-opacity="0.55" />
+                  <stop offset="50%" stop-color="#FFD879" stop-opacity="0.5" />
+                  <stop offset="100%" stop-color="#34F5B1" stop-opacity="0.6" />
+                </linearGradient>
+              </defs>
+              <!-- Decorative orbital ellipses -->
+              <ellipse cx="500" cy="250" rx="420" ry="170" fill="none" stroke="rgba(247,249,255,0.08)" stroke-dasharray="6 10" />
+              <ellipse cx="500" cy="250" rx="280" ry="118" fill="none" stroke="rgba(57,231,255,0.1)" stroke-dasharray="4 8" />
+              <!-- Connecting flight path -->
+              <path
+                d="M 165 310 Q 250 190, 345 165 T 525 325 T 690 175 T 835 325"
+                fill="none"
+                stroke="url(#orbitPathGrad)"
+                stroke-width="2.5"
+                stroke-dasharray="9 7"
+              />
+              <g id="galaxy-nodes"></g>
+            </svg>
+          </div>
+
+          <aside class="glass-panel accent-cyan mission-briefing" id="mission-briefing" aria-live="polite">
+            <div>
+              <p class="kicker" id="brief-kicker">Planet 01 · Frostara</p>
+              <h2 class="section-title" id="brief-title" style="font-size: 2rem;">Frostara</h2>
+            </div>
+            <div class="meta-line">
+              <span id="brief-env">Frozen ice planet</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span id="brief-status" style="color: var(--cyan);">Mission Ready</span>
+            </div>
+            <p class="lead-text" id="brief-mission" style="font-size: 0.96rem;"></p>
+
+            <div style="display: flex; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+              <div id="brief-core-icon" style="width: 48px; height: 48px; flex-shrink: 0;"></div>
+              <div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Target Artifact</div>
+                <strong id="brief-core-name" style="font-family: var(--font-display); font-size: 1.05rem;">Crystal Joy Core</strong>
+                <div id="brief-score-note" style="font-size: 0.8rem; color: var(--gold);">3 Challenges · Science, Christmas &amp; Logic</div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <button type="button" class="btn btn-cyan" id="start-mission-btn">Start Planet Mission</button>
+              <a href="./battle.html" class="btn btn-ghost" id="map-battle-link">Proceed to Final Battle</a>
+            </div>
+          </aside>
+        </section>
+
+        <section class="core-strip" id="core-strip" aria-label="Collected Joy Cores"></section>
+      </main>
+
+      <footer id="site-footer"></footer>
+    </div>
+
+    <!-- Interactive Quiz Modal -->
+    <div class="quiz-modal" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-planet-heading">
+      <div class="glass-panel accent-gold quiz-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+          <div>
+            <p class="kicker kicker-gold" id="quiz-q-meta">Question 1 of 3 · Science</p>
+            <h2 class="section-title" id="quiz-planet-heading" style="font-size: 1.55rem;">Frostara Mission</h2>
+          </div>
+          <button type="button" class="btn btn-ghost" id="quiz-close-btn" style="padding: 8px 14px; min-height: 38px;">Close</button>
+        </div>
+
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 33%;"></div>
+        </div>
+
+        <div id="quiz-body">
+          <p id="quiz-question-text" style="font-size: 1.08rem; font-weight: 600; line-height: 1.5; margin: 0 0 18px;"></p>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-feedback" id="quiz-feedback"></p>
+          <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+            <button type="button" class="btn btn-cyan" id="quiz-next-btn" hidden>Next Question</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" hidden style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+          <div id="result-core-svg" style="width: 78px; height: 78px;"></div>
+          <h3 class="section-title" id="result-title" style="font-size: 1.8rem;">Joy Core Restored</h3>
+          <p class="lead-text" id="result-desc" style="margin: 0;"></p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px;">
+            <button type="button" class="btn btn-ghost" id="result-retry-btn">Replay Mission</button>
+            <button type="button" class="btn btn-gold" id="result-continue-btn">Continue Journey</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/map.js"></script>
+  </body>
+</html>
